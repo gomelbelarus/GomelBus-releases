@@ -4,7 +4,7 @@
 
 <h1 align="center">GomelBus</h1>
 
-Приложение помогает строить маршруты и смотреть актуальное расписание в городе Гомель (Республика Беларусь).
+Приложение помогает строить маршруты и смотреть актуальное расписание в городе Гомель (РБ).
 
 <p align="center">
   <a href="https://github.com/gomelbelarus/GomelBus-releases/releases/download/v0.1-build001/GomelBus.apk">
