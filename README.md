@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/gomelbelarus/GomelBus-releases/releases/download/v1.0.2-build003/GomelBus-1.0.2-003.apk">
+  <a href="https://github.com/gomelbelarus/GomelBus-releases/releases/download/v1.0.3-build003/GomelBus-1.0.3-003.apk">
     <img src="assets/download-bus.gif" width="760" alt="загрузить — скачать приложение GomelBus для Android">
   </a>
 </p>
