@@ -1,9 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="148" viewBox="0 0 840 148" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="96" viewBox="0 0 840 96" role="img" aria-labelledby="title">
   <title id="title">Убедитесь, что для этого приложения разрешена работа в фоновом режиме (отключена оптимизация батареи) — иначе уведомления о прибытии транспорта могут работать некорректно.</title>
-  <g fill="#e53935" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700">
-    <text x="0" y="28">Убедитесь, что для этого приложения разрешена работа</text>
-    <text x="0" y="62">в фоновом режиме (отключена оптимизация батареи) —</text>
-    <text x="0" y="96">иначе уведомления о прибытии транспорта могут</text>
-    <text x="0" y="130">работать некорректно.</text>
+  <g fill="#e53935" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700">
+    <text x="0" y="23" textLength="840" lengthAdjust="spacingAndGlyphs">Убедитесь, что для этого приложения разрешена работа в</text>
+    <text x="0" y="55" textLength="840" lengthAdjust="spacingAndGlyphs">фоновом режиме (отключена оптимизация батареи) — иначе</text>
+    <text x="0" y="87" textLength="840" lengthAdjust="spacingAndGlyphs">уведомления о прибытии транспорта могут работать некорректно.</text>
   </g>
 </svg>
