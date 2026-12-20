@@ -1,0 +1,53 @@
+name: Timetable source access probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read public source pages without credentials
+        shell: bash
+        run: |
+          mkdir -p source-probe
+          python3 - <<'PY'
+          import urllib.request, urllib.error, json, time
+          from pathlib import Path
+          urls = [
+              ('robots', 'https://gomeltrans.net/robots.txt'),
+              ('bus-index', 'https://gomeltrans.net/routes/bus/'),
+              ('trolley-index', 'https://gomeltrans.net/routes/trolleybus/'),
+              ('bus52-a3', 'https://gomeltrans.net/routes/bus/52/a3/'),
+              ('trolley12-a48', 'https://gomeltrans.net/routes/trolleybus/12/a48/'),
+          ]
+          report = []
+          for name, url in urls:
+              try:
+                  request = urllib.request.Request(url, headers={
+                      'User-Agent': 'GomelBusScheduleCollector/1.0 (+https://github.com/gomelbelarus/GomelBus-releases)',
+                      'Accept': 'text/html,text/plain;q=0.9',
+                  })
+                  with urllib.request.urlopen(request, timeout=25) as response:
+                      body = response.read(2_000_001)
+                      assert len(body) <= 2_000_000
+                      status = response.status
+              except urllib.error.HTTPError as error:
+                  status, body = error.code, error.read(100_000)
+              except Exception as error:
+                  report.append({'name': name, 'url': url, 'error': str(error)})
+                  continue
+              Path('source-probe', name + '.txt').write_bytes(body)
+              report.append({'name': name, 'url': url, 'status': status, 'bytes': len(body),
+                             'challenge': b'Just a moment' in body or b'cf-chl-' in body})
+              print(name, status, len(body), flush=True)
+              time.sleep(1)
+          Path('source-probe/report.json').write_text(json.dumps(report, indent=2))
+          PY
+      - name: Save public source diagnostic responses
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-timetable-source-probe
+          path: source-probe/
+          retention-days: 3
