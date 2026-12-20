@@ -15,7 +15,8 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError
-from urllib.request import Request, urlopen
+from urllib.request import Request
+from source_http import SourceHttpClient
 from historical_fallback import HistoricalDay, Identity, resolve_day, snapshot_quality
 
 BASE = 'https://transport-by.app/api/'
@@ -139,6 +140,7 @@ class Capture:
         self.requests = 0
         self.used_saved_responses = False
         self.log = root / 'request-log.jsonl'
+        self.http = SourceHttpClient()
 
     def get(self, name, endpoint, payload, force=False):
         path = self.root / 'responses' / (name + '.json.gz')
@@ -157,7 +159,7 @@ class Capture:
         record = {'name': name, 'endpoint': endpoint, 'payload': payload,
                   'audit_machine_observed_at': utcnow()}
         try:
-            with urlopen(request, timeout=25) as response:
+            with self.http.open(request, timeout=25) as response:
                 raw = response.read(8_000_001)
                 require(len(raw) <= 8_000_000, 'oversized response')
                 record.update(status=response.status, bytes=len(raw),

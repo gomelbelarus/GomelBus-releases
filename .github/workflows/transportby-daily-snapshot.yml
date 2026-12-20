@@ -31,9 +31,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install pinned HTTPS client
+        run: python -m pip install --disable-pip-version-check -r tools/timetable/transportby/requirements.txt
       - name: Verify portable offline collector tests
         working-directory: tools/timetable/transportby
-        run: python -m unittest test_historical_fallback test_history_capture_integration test_capture_event_audit test_build_snapshot test_collect_snapshot -v
+        run: python -m unittest test_historical_fallback test_history_capture_integration test_capture_event_audit test_build_snapshot test_collect_snapshot test_source_http -v
       - name: Load prior prepared snapshot without credentials
         id: previous
         shell: bash

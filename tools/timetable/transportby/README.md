@@ -96,3 +96,5 @@ private Android changes/release QA have been saved and completed.
 Request starts are spaced by at least 1.6 seconds (previously 1.1), still within the 1300-request/40-minute bounds. A connection timeout aborts the attempt and retains the last complete published feed; no automatic per-request retry or access bypass is added.
 
 The publication repository variable records the application owner's explicit authorization to publish this factual prepared feed. It is not a claim of a third-party data licence, a verified service-validity date, or fresh upstream observations. Initial feed metadata must disclose reused captures and unknown source validity; original observation/inference timestamps are preserved.
+
+The source transport uses a single pooled Requests session with verified TLS, normal environment proxy settings, `max_retries=0`, no redirects and bounded streaming reads. This reduces repeated TCP/TLS handshakes; it does not bypass a rejection or retry failed source requests. Install the pinned client with `python -m pip install -r requirements.txt`. The portable command additionally runs `test_source_http` (65 tests total).
