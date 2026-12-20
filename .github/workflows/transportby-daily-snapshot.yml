@@ -1,0 +1,69 @@
+name: Transport BY prepared daily snapshot
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the validated prepared feed (requires verified data-publication approval variable)
+        type: boolean
+        default: false
+  schedule:
+    - cron: '15 2 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: transportby-prepared-snapshot
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.event_name == 'workflow_dispatch' || vars.TRANSPORTBY_DATA_PUBLICATION_APPROVED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify portable offline collector tests
+        working-directory: tools/timetable/transportby
+        run: python -m unittest test_historical_fallback test_history_capture_integration test_capture_event_audit test_build_snapshot test_collect_snapshot -v
+      - name: Load prior prepared snapshot without credentials
+        id: previous
+        shell: bash
+        run: |
+          code=$(curl --silent --show-error --location --max-time 20 --output previous.json.gz --write-out '%{http_code}' https://raw.githubusercontent.com/gomelbelarus/GomelBus-releases/main/timetable/transportby-v1.json.gz)
+          if [ "$code" = 200 ]; then
+            echo 'argument=--previous previous.json.gz' >> "$GITHUB_OUTPUT"
+          elif [ "$code" = 404 ]; then
+            rm -f previous.json.gz
+            echo 'argument=' >> "$GITHUB_OUTPUT"
+          else
+            echo "Prior feed unavailable: HTTP $code; preserve published snapshot"
+            exit 1
+          fi
+      - name: Collect one bounded snapshot, without retries or access bypass
+        env:
+          PREVIOUS_ARGUMENT: ${{ steps.previous.outputs.argument }}
+        shell: bash
+        run: |
+          python tools/timetable/transportby/collect_snapshot.py --output collected $PREVIOUS_ARGUMENT
+      - name: Publish only the prepared feed and aggregate status in one commit
+        if: vars.TRANSPORTBY_DATA_PUBLICATION_APPROVED == 'true' && (github.event_name == 'schedule' || inputs.publish)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python tools/timetable/transportby/publish_snapshot.py --folder collected
+      - name: Keep aggregate report only (never raw responses or personal credentials)
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: transportby-summary
+          path: collected/status.json
+          retention-days: 3
+          if-no-files-found: error
