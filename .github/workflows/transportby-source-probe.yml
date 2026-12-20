@@ -1,0 +1,20 @@
+name: Transport BY source access probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check public timetable responses without credentials
+        run: python3 tools/timetable/probe_transportby.py transportby-probe
+      - name: Save diagnostic counts only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: transportby-source-diagnostic
+          path: transportby-probe/report.json
+          retention-days: 3
