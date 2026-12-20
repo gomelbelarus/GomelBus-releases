@@ -47,7 +47,7 @@ def read_previous(path):
 def collect(root, previous=None):
     if root.exists() and any(root.iterdir()):raise ValueError('new capture directory required; no implicit stale/error reuse')
     root.mkdir(parents=True,exist_ok=True)
-    capture=Capture(root,1.1,1300)
+    capture=Capture(root,1.6,1300)
     started=time.monotonic()
     history=history_from_snapshot(previous)if previous else[]
     def fetch(name,endpoint,payload,allow_unavailable=False):
@@ -95,7 +95,8 @@ def collect(root, previous=None):
     (root/'transportby-v1.json.gz').write_bytes(gzip.compress(raw,mtime=0))
     status={'schemaVersion':1,'provider':'transportby','snapshotId':snapshot['snapshotId'],'collectedAt':snapshot['collectedAt'],
             'sourceDataDate':None,'calendarValidityVerified':False,'coverage':snapshot['coverage'],
-            'networkRequests':capture.requests,'sourceWindowIsAtomic':False,'automaticRetries':False}
+            'networkRequests':capture.requests,'sourceWindowIsAtomic':False,'automaticRetries':False,
+            'minimumRequestIntervalSeconds':1.6}
     (root/'status.json').write_text(json.dumps(status,ensure_ascii=False,indent=2)+'\n')
     return status
 

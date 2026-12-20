@@ -81,7 +81,7 @@ No tests use production credentials or make HTTP requests to the timetable sourc
 
 `transportby-daily-snapshot.yml` is a prepared workflow, not an active job.
 Publishing requires repository variable `TRANSPORTBY_DATA_PUBLICATION_APPROVED=true`;
-this variable has NOT been set. Verify permitted public feed use and explicitly
+this variable is configured only after explicit owner authorization and feed verification. Verify permitted public feed use and explicitly
 configure it before enabling publication. A manual dry run does not publish raw
 responses. Scheduled runs retain the prior feed whenever collection/validation
 fails. A prior snapshot is optional only for the first successfully validated run.
@@ -90,3 +90,9 @@ Android targets the public repository's `/main/timetable/transportby-v1.json.gz`
 Do not release the application until that endpoint is deployed, retrieved through
 an ordinary client, and verified against the intended feed identity, and the
 private Android changes/release QA have been saved and completed.
+
+## Collection pacing and publication approval
+
+Request starts are spaced by at least 1.6 seconds (previously 1.1), still within the 1300-request/40-minute bounds. A connection timeout aborts the attempt and retains the last complete published feed; no automatic per-request retry or access bypass is added.
+
+The publication repository variable records the application owner's explicit authorization to publish this factual prepared feed. It is not a claim of a third-party data licence, a verified service-validity date, or fresh upstream observations. Initial feed metadata must disclose reused captures and unknown source validity; original observation/inference timestamps are preserved.
