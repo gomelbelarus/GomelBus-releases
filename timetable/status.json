@@ -1,31 +1,27 @@
 {
   "schemaVersion": 1,
   "provider": "transportby",
-  "snapshotId": "1499980bec02c6f94bd8324456928a3879945c7ea65dfb28ea7aaae0cb1bedef",
-  "collectedAt": "2026-12-20T07:34:36.252479+00:00",
+  "snapshotId": "4ceae1bd1f61a67dc7700350fb4ef8f5a3ab7fb76d8ba959711b109bcff89f68",
+  "collectedAt": "2026-12-20T10:09:26.888362+00:00",
   "sourceDataDate": null,
   "calendarValidityVerified": false,
   "coverage": {
-    "allExpectedRecordsAccountedFor": true,
-    "dayStates": {
-      "ambiguousEvents": 0,
-      "estimated": 14,
-      "source": 55489,
-      "sourceFlagDisagreements": 465,
-      "tripAnchoredEvents": 0,
-      "unavailable": 105
-    },
-    "expectedRoutePlatformPairs": 7805,
-    "platformCount": 982,
     "routeCount": 210,
-    "sourceRoutePlatformPairs": 7788
+    "platformCount": 982,
+    "expectedRoutePlatformPairs": 7805,
+    "sourceRoutePlatformPairs": 7788,
+    "dayStates": {
+      "source": 55489,
+      "estimated": 14,
+      "unavailable": 105,
+      "sourceFlagDisagreements": 465,
+      "ambiguousEvents": 0,
+      "tripAnchoredEvents": 0
+    },
+    "allExpectedRecordsAccountedFor": true
   },
+  "networkRequests": 1211,
   "sourceWindowIsAtomic": false,
-  "savedSourceResponsesReused": true,
-  "publicationPermissionsVerified": false,
   "automaticRetries": false,
-  "ownerPublicationApproved": true,
-  "freshUpstreamCheckClaimed": false,
-  "collectedAtIsMachineTimeNotServiceValidity": true,
-  "sourceUseTerms": "No third-party licence grant is asserted. Owner authorized publication of the factual prepared timetable; source validity is unknown."
+  "minimumRequestIntervalSeconds": 1.6
 }
