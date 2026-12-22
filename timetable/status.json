@@ -1,26 +1,26 @@
 {
   "schemaVersion": 1,
   "provider": "transportby",
-  "snapshotId": "1c7734c0fc573324cd9124025a611a14203bbdf5f5424c574058cf298105bcd3",
-  "collectedAt": "2026-12-21T09:19:22.022440+00:00",
+  "snapshotId": "c0a4dd13af48234d290db89f2d3f2a349fe61fd479e8af73cf653bd58a3019dd",
+  "collectedAt": "2026-12-22T09:19:28.879649+00:00",
   "sourceDataDate": null,
   "calendarValidityVerified": false,
   "coverage": {
-    "routeCount": 209,
+    "routeCount": 208,
     "platformCount": 935,
-    "expectedRoutePlatformPairs": 7768,
-    "sourceRoutePlatformPairs": 7751,
+    "expectedRoutePlatformPairs": 7752,
+    "sourceRoutePlatformPairs": 7735,
     "dayStates": {
-      "source": 55314,
+      "source": 55202,
       "estimated": 14,
       "unavailable": 105,
-      "sourceFlagDisagreements": 1478,
+      "sourceFlagDisagreements": 1481,
       "ambiguousEvents": 0,
       "tripAnchoredEvents": 0
     },
     "allExpectedRecordsAccountedFor": true
   },
-  "networkRequests": 1163,
+  "networkRequests": 1162,
   "sourceWindowIsAtomic": false,
   "automaticRetries": false,
   "minimumRequestIntervalSeconds": 1.6
